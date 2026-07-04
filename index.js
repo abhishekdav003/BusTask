@@ -5,9 +5,11 @@ require("./models/User");
 require("./models/Bus");
 require("./models/Booking");
 require("./models/Payment");
+require("./models/associations");
 
 const userRoutes = require("./routes/user");
 const busRoutes = require("./routes/bus");
+const bookingRoutes = require("./routes/booking");
 
 const app = express();
 
@@ -15,6 +17,7 @@ app.use(express.json());
 
 app.use("/users", userRoutes);
 app.use("/buses", busRoutes);
+app.use("/bookings", bookingRoutes);
 
 sequelize
   .sync()
